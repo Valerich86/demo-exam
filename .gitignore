@@ -1,0 +1,15 @@
+# Frontend (React)
+frontend/node_modules/
+frontend/build/
+frontend/.cache/
+frontend/.parcel-cache/
+frontend/npm-debug.log*
+
+# Backend (Flask)
+flask-backend/venv/
+flask-backend/.venv/
+flask-backend/__pycache__/
+flask-backend/*.pyc
+
+# Backend (node.js)
+node-backend/node_modules

@@ -1,0 +1,58 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "proxy": "http://localhost:5000",
+  "private": true,
+  "dependencies": {
+    "@fontsource/comfortaa": "^5.2.8",
+    "@fontsource/geist": "^5.2.9",
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/montserrat": "^5.2.8",
+    "@fontsource/montserrat-alternates": "^5.2.8",
+    "@fontsource/nobile": "^5.2.8",
+    "@fontsource/oswald": "^5.2.8",
+    "@fontsource/poiret-one": "^5.2.8",
+    "@fontsource/prata": "^5.2.7",
+    "@fontsource/spectral": "^5.2.8",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^13.5.0",
+    "framer-motion": "^12.40.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-helmet-async": "^3.0.0",
+    "react-icons": "^5.6.0",
+    "react-image-gallery": "^2.1.2",
+    "react-paginate": "^8.3.0",
+    "react-router-dom": "^7.16.0",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "start-backend": "cd ../backend && python app.py",
+    "dev": "concurrently \"npm run start\" \"npm run start-backend\"",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

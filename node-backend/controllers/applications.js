@@ -1,4 +1,6 @@
-import db from "../config/db.js";
+//controllers/applications.js
+
+import db from "../db.js";
 
 export async function createApplication(req, res) {
   const { courseName, startDate, paymentMethodId, userId } = req.body;

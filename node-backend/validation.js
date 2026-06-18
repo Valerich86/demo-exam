@@ -1,6 +1,7 @@
-import { body, validationResult } from "express-validator";
+//validation.js
 
-import db from "../config/db.js";
+import { body, validationResult } from "express-validator";
+import db from "./db.js"
 
 export const registerRules = () => [
   body("fio")

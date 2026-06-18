@@ -122,7 +122,7 @@ button:disabled {
   flex-direction: column;
   gap: 10px;
   justify-content: space-between;
-  align-items: center;
+  align-items: start;
   margin-bottom: 10px;
 }
 
@@ -291,11 +291,11 @@ select:focus, select:hover {
 }
 
 .nav-prev {
-  left: 0;
+  left: 5%;
 }
 
 .nav-next {
-  right: 0;
+  right: 5%;
 }
 
 /* Индикаторы */
@@ -371,6 +371,7 @@ td {
   }
   .filters {
     flex-direction: row;
+    justify-content: start;
   }
   form {
     width: 50%;
@@ -385,9 +386,6 @@ td {
 }
 
 @media (min-width: 1024px) {
-  .container {
-    padding-inline: 200px;
-  }
   .slides {
     height: 300px;
     width: 50%;

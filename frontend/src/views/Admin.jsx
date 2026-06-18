@@ -6,7 +6,7 @@ import CustomButton from "../components/CustomButton";
 import Headline from "../components/Headline";
 import { AppItem } from "../components/AppItem";
 
-function Applications() {
+export default function Admin() {
   const itemsPerPage = 6;
   const [paginatedApps, setPaginatedApps] = useState([]);
   const [apps, setApps] = useState([]);
@@ -122,7 +122,7 @@ function Applications() {
         <title>Административная панель | KorokNET</title>
       </Helmet>
       <Headline text={"Панель администратора"} bottom="10px" />
-      <fieldset>
+      <fieldset style={{width: "100%"}}>
         <label>Фильтры</label>
         <div className="filters">
           <div style={{ width: "200px" }}>
@@ -239,4 +239,3 @@ function Applications() {
   );
 }
 
-export default Applications;

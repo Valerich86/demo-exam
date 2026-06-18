@@ -1,5 +1,7 @@
+//controllers/users.js
+
 import bcrypt from "bcrypt";
-import db from "../config/db.js";
+import db from "../db.js";
 
 export async function register(req, res) {
   const { fio, email, login, password, phone } = req.body;

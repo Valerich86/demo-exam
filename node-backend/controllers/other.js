@@ -1,4 +1,6 @@
-import db from "../config/db.js";
+//controllers/other.js
+
+import db from "../db.js";
 
 export async function getPaymentMethods(req, res) {
   try {

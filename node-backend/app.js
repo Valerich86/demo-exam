@@ -1,8 +1,10 @@
+//app.js
+
 import express from 'express';
 import cors from 'cors';
-import { validate, registerRules, applicationRules, reviewRules } from './middleware/validation.js';
+import { validate, registerRules, applicationRules, reviewRules } from './validation.js';
 import { register, login, createReview } from './controllers/users.js';
-import { getPaymentMethods, getStatuses } from './controllers/options.js';
+import { getPaymentMethods, getStatuses } from './controllers/other.js';
 import { getMyApplications, getAllApplications, createApplication, updateStatus } from './controllers/applications.js';
 
 const app = express();

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { AnimatePresence } from "framer-motion";
 import CustomButton from "./CustomButton";
 import Toast from "./Toast";
 
@@ -23,7 +22,7 @@ export const AppItem = ({ app, statuses, setRefresh }) => {
       if (response.ok) {
         setBtnDisabled(true);
         setShowToast(true);
-        setRefresh(prev => !prev);
+        setRefresh((prev) => !prev);
       }
     } catch (error) {
       console.error(error);
@@ -58,14 +57,12 @@ export const AppItem = ({ app, statuses, setRefresh }) => {
           color="success"
         />
       </td>
-      <AnimatePresence>
-        {showToast && (
-          <Toast
-            text={`Статус заявки ID=${app.id} изменён`}
-            setVisible={setShowToast}
-          />
-        )}
-      </AnimatePresence>
+      {showToast && (
+        <Toast
+          text={`Статус заявки ID=${app.id} изменён`}
+          setVisible={setShowToast}
+        />
+      )}
     </tr>
   );
 };

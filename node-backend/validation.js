@@ -1,7 +1,7 @@
 //validation.js
 
 import { body, validationResult } from "express-validator";
-import db from "./db.js"
+import db from "./db.js";
 
 export const registerRules = () => [
   body("fio")
@@ -62,15 +62,41 @@ export const registerRules = () => [
 
 export const applicationRules = () => [
   body("courseName").isString().trim().notEmpty().withMessage("Выберите курс"),
-  body("startDate").isDate().withMessage("Неверный формат даты"),
+  body("startDate").trim().notEmpty().withMessage("Дата не заполнена")
+    .custom((value) => {
+      const dateRegex =
+        /^(0[1-9]|[12][0-9]|3[01])\.(0[1-9]|1[0-2])\.(19|20)\d{2}$/;
+      if (!dateRegex.test(value)) {
+        return Promise.reject("Неверный формат даты");;
+      }
+      const [day, month, year] = value.split(".").map(Number);
+      const testDate = new Date(year, month - 1, day);
+      console.log(testDate < new Date())
+      console.log(testDate > new Date())
+      if (
+        testDate.getDate() !== day ||
+        testDate.getMonth() !== month - 1 ||
+        testDate.getFullYear() !== year
+      )
+        return Promise.reject("Дата не существует");
+        if (testDate <= new Date())
+          return Promise.reject("На эту дату уже нельзя запланировать");
+      return true;
+    }),
   body("paymentMethodId").isInt().notEmpty(),
-  body("userId").isInt().notEmpty().withMessage("Ошибка передачи ID пользователя"),
-]
+  body("userId")
+    .isInt()
+    .notEmpty()
+    .withMessage("Ошибка передачи ID пользователя"),
+];
 
 export const reviewRules = () => [
   body("text").isString().trim().notEmpty().withMessage("Введите текст"),
-  body("user_id").isInt().notEmpty().withMessage("Ошибка передачи ID пользователя"),
-]
+  body("user_id")
+    .isInt()
+    .notEmpty()
+    .withMessage("Ошибка передачи ID пользователя"),
+];
 
 export const validate = (req, res, next) => {
   const result = validationResult(req);
@@ -90,3 +116,4 @@ export const validate = (req, res, next) => {
   }
   next();
 };
+

@@ -1,5 +1,3 @@
-//controllers/applications.js
-
 import db from "../db.js";
 
 export async function createApplication(req, res) {

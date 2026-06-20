@@ -1,3 +1,5 @@
+/* @import "tailwindcss"; */
+
 body {
   background-color: aliceblue;
   color: #262827;
@@ -109,12 +111,14 @@ button:disabled {
   background-color: green;
   top: 0;
   left: 0;
+  animation: toast 3s ease-in;
 }
 
-.toast div {
+.toast p {
   text-align: center;
   color: white;
   font-size: 2rem;
+  animation: toast-p 3s ease-in;
 }
 
 .filters {
@@ -286,7 +290,7 @@ select:focus, select:hover {
 }
 
 .nav:hover {
-  background: rgb(58, 58, 58);
+  opacity: 100%;
   transition: all 0.2s;
 }
 
@@ -317,6 +321,10 @@ select:focus, select:hover {
   opacity: 60%;
   border: none;
   cursor: pointer;
+}
+
+.indicator:hover {
+  opacity: 100%;
 }
 
 .indicator.active {
@@ -386,6 +394,9 @@ td {
 }
 
 @media (min-width: 1024px) {
+  form {
+    width: 30%;
+  }
   .slides {
     height: 300px;
     width: 50%;
@@ -398,5 +409,23 @@ td {
   }
   100% {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes toast {
+  0%, 100% {
+    opacity: 0;
+  }
+  20%, 80% {
+    opacity: 50%;
+  }
+}
+
+@keyframes toast-p {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    transform: translateY(-10vh) scale(1.3);
   }
 }

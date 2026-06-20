@@ -6,7 +6,6 @@ import Loading from "../components/Loading";
 import CustomButton from "../components/CustomButton";
 import Toast from "../components/Toast";
 import Slider from "../components/Slider";
-import { AnimatePresence } from "framer-motion";
 import Headline from "../components/Headline";
 
 function Applications() {
@@ -47,16 +46,16 @@ function Applications() {
     setErrors({});
     setSending(true);
     try {
-      const response = await fetch(`/api/reviews`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: text, user_id: applications[0].user_id }),
-      });
-      if (!response.ok) {
-        const { errors } = await response.json();
-        setErrors(errors);
-        return;
-      }
+      // const response = await fetch(`/api/reviews`, {
+      //   method: "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify({ text: text, user_id: applications[0].user_id }),
+      // });
+      // if (!response.ok) {
+      //   const { errors } = await response.json();
+      //   setErrors(errors);
+      //   return;
+      // }
       setShowToast(true);
       setText("");
     } catch (error) {
@@ -75,7 +74,7 @@ function Applications() {
         <Headline text={"Мои заявки"} bottom="10px" />
         <div className="btn-container">
           <CustomButton
-            text={<FaPlusSquare />}
+            text={<FaPlusSquare size={30} />}
             onClick={() => redirect("/createApp")}
             width="34px"
           />
@@ -155,11 +154,9 @@ function Applications() {
           />
         </form>
       </div>
-      <AnimatePresence>
-        {showToast && (
-          <Toast text="Ваш отзыв успешно отправлен" setVisible={setShowToast} />
-        )}
-      </AnimatePresence>
+      {showToast && (
+        <Toast text="Ваш отзыв успешно отправлен" setVisible={setShowToast} />
+      )}
     </>
   );
 }

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router-dom";
 import Toast from "../components/Toast";
@@ -147,11 +146,9 @@ export default function CreateApplication() {
           </a>
         </div>
       </form>
-      <AnimatePresence>
-        {showToast && (
-          <Toast text={`Заявка успешно добавлена`} setVisible={setShowToast} />
-        )}
-      </AnimatePresence>
+      {showToast && (
+        <Toast text={`Заявка успешно добавлена`} setVisible={setShowToast} />
+      )}
     </div>
   );
 }

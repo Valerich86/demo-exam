@@ -2,12 +2,15 @@ import db from "../db.js";
 
 export async function createApplication(req, res) {
   const { courseName, startDate, paymentMethodId, userId } = req.body;
+  const [day, month, year] = req.body.startDate.split(".").map(Number);
+  const formattedDate = new Date(Date.UTC(year, month - 1, day)).toISOString().split("T")[0];
+  console.log("formattedDate в контроллере:", formattedDate);
   try {
     await db.execute(
       `INSERT INTO applications 
       (user_id, course_name, start_date, payment_method_id, status_id)
       VALUES (?, ?, ?, ?, ?)`,
-      [userId, courseName, startDate, Number(paymentMethodId), 1],
+      [userId, courseName, formattedDate, Number(paymentMethodId), 1],
     );
     return res.status(201).json();
   } catch (error) {
@@ -70,8 +73,8 @@ export async function updateStatus(req, res) {
   const { status_id } = req.body;
   try {
     const [result] = await db.execute(
-      'UPDATE applications SET status_id = ? WHERE id = ?',
-      [status_id, appId]
+      "UPDATE applications SET status_id = ? WHERE id = ?",
+      [status_id, appId],
     );
     return res.status(200).json();
   } catch (error) {
@@ -79,3 +82,4 @@ export async function updateStatus(req, res) {
     res.status(500).json({ error: "Ошибка изменения данных" });
   }
 }
+
